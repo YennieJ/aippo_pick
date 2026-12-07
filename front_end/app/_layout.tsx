@@ -31,6 +31,7 @@ import {
 import { AnimatedSplash, IconSymbol, ToastProvider } from '../src/shared';
 import { registerQueryClient } from '../src/shared/api/client';
 import { useScreenTracking } from '../src/shared/analytics/screen-tracking';
+import { useInAppUpdate } from '../src/shared/hooks/use-in-app-update';
 import { useColorScheme } from '../src/shared/hooks/use-color-scheme';
 
 const queryClient = new QueryClient();
@@ -90,6 +91,9 @@ export default function RootLayout() {
 
   // 화면 조회 기록(Firebase Analytics) — 어느 화면까지 보는지 확인용, 실패해도 앱 동작엔 영향 없음
   useScreenTracking();
+
+  // 새 버전이 있으면 Play 업데이트 창 띄우기 (Android, 하루 한 번)
+  useInAppUpdate();
 
   // 포그라운드에서 FCM 메시지 수신 시 알림 표시 (iOS)
   useEffect(() => {
