@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NativeAdCard } from '../../src/features/ads/components/NativeAdCard';
+import { useRemoveAds } from '../../src/features/purchase';
 import {
   useAllBrokers,
   useBrokerRanking,
@@ -40,6 +41,7 @@ export default function HomeScreen() {
   const { data: todayIpo } = useTodayIpo();
   const router = useRouter();
   const colorScheme = useColorScheme();
+  const { ready: removeAdsReady, adsRemoved } = useRemoveAds();
   const iconColor = colorScheme === 'dark' ? '#fff' : '#000';
   const [selectedTab2, setSelectedTab2] = useState<RankingType>('topByAvg');
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
@@ -476,8 +478,8 @@ export default function HomeScreen() {
           )}
         </View>
 
-        {/* 네이티브 광고 */}
-        <NativeAdCard />
+        {/* 네이티브 광고 (광고 제거 구매 시 숨김) */}
+        {removeAdsReady && !adsRemoved && <NativeAdCard />}
 
         {/* 증권사별 수익률 (아코디언) */}
         <View className="pb-6">

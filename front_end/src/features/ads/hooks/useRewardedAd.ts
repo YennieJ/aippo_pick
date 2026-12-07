@@ -14,8 +14,10 @@ import { markUnlockedToday } from '../utils/adUnlock';
  * 사용법:
  *   const { isLoaded, showAd } = useRewardedAd();
  *   const ok = await showAd(); // 보상 수령 성공 시 true
+ *
+ * @param enabled false 면 광고를 불러오지 않는다 (광고 제거 구매자)
  */
-export const useRewardedAd = () => {
+export const useRewardedAd = (enabled: boolean = true) => {
   const [isLoaded, setIsLoaded] = useState(false);
 
   const adRef = useRef(
@@ -41,6 +43,7 @@ export const useRewardedAd = () => {
   }, []);
 
   useEffect(() => {
+    if (!enabled) return;
     const ad = adRef.current;
 
     const unsubLoaded = ad.addAdEventListener(
@@ -89,7 +92,7 @@ export const useRewardedAd = () => {
       unsubClosed();
       unsubError();
     };
-  }, [loadAd]);
+  }, [enabled, loadAd]);
 
   /**
    * 광고를 노출하고 보상 수령 여부를 반환한다.

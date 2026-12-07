@@ -12,6 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useMe } from '../../src/features/auth';
 import { useRewardedAd } from '../../src/features/ads/hooks/useRewardedAd';
 import { isUnlockedToday } from '../../src/features/ads/utils/adUnlock';
+import { useRemoveAds } from '../../src/features/purchase';
 import { RelatedContentSection } from '../../src/features/ipo/components/RelatedContentSection';
 import { ScoreSection } from '../../src/features/ipo/components/ScoreSection';
 import {
@@ -68,8 +69,11 @@ export default function IpoDetailScreen() {
 
   const { data: scoreData } = useIpoScore(ipoData?.company ?? '');
 
+  // 광고 제거(평생) 구매자는 광고 없이 AI 리포트 바로 열람
+  const { ready: removeAdsReady, adsRemoved } = useRemoveAds();
+
   // 보상형 광고: AI 리포트 일일 잠금 해제
-  const { showAd, isLoaded: isAdLoaded } = useRewardedAd();
+  const { showAd, isLoaded: isAdLoaded } = useRewardedAd(removeAdsReady && !adsRemoved);
   const [adUnlocked, setAdUnlocked] = useState(false);
 
   useEffect(() => {
@@ -449,7 +453,7 @@ export default function IpoDetailScreen() {
         <ScoreSection
           scoreData={scoreData ?? null}
           isDark={isDark}
-          isLocked={!adUnlocked}
+          isLocked={!adUnlocked && !adsRemoved}
           onPress={() =>
             router.push(
               `/ipo/ai-report?company=${encodeURIComponent(ipoData.company)}&codeId=${codeIdStr}`,

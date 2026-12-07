@@ -22,6 +22,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import mobileAds from 'react-native-google-mobile-ads';
 import '../global.css';
 import { AuthGateProvider, useAuthGate } from '../src/features/auth';
+import { RemoveAdsProvider } from '../src/features/purchase';
 import {
   useAllBrokers,
   useBrokerRankingRecentYear,
@@ -159,6 +160,7 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <AuthGateProvider>
+            <RemoveAdsProvider>
             <ThemeProvider
               value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
             >
@@ -243,6 +245,7 @@ export default function RootLayout() {
                 <SplashOverlay />
               </ToastProvider>
             </ThemeProvider>
+            </RemoveAdsProvider>
           </AuthGateProvider>
         </QueryClientProvider>
       </SafeAreaProvider>
