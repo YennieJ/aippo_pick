@@ -31,6 +31,7 @@ import {
   saveStringArray,
   STORAGE_KEYS,
 } from '../../src/shared/utils/storage.utils';
+import { RemoveAdsSection } from '../../src/features/purchase';
 
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import {
@@ -717,6 +718,9 @@ export default function MyPageScreen() {
               </TouchableOpacity>
             </View>
           </View>
+
+          {/* 광고 제거 (Android 전용) */}
+          <RemoveAdsSection iconColor={iconColor} />
 
           <View className="pb-6">
             <View className="pb-4 px-4 flex-row justify-between items-center">
